@@ -4,9 +4,9 @@ Welcome to the interruptor wiki!
 
 "Interruptor" is a human-friendly interrupts hook library based on Frida's Stalker. This tool can perform some basic tasks such as system call tracing, but it is designed to do lot of more with system calls such as context tampering or to generate coverage.
 
-*The aim of this library is to be called inside a Frida's script to start to trace or tamper system calls / CPU context at a specific moment such as when another Frida hook is reached or when a library is linked.*
+**The aim of this library is to be called inside a Frida's script to start to trace or tamper system calls / CPU context at a specific moment such as when another Frida hook is reached or when a library is linked.**
 
-*Interruptor uses only instruction hooking - not libc/functions hooking*
+**Interruptor uses only instruction hooking - not libc/functions hooking**
 
 For exemple, you can:
 - *Hook open/read/write/close syscall* only when the linker has opened a specific library and execution jumps inside.
@@ -37,13 +37,19 @@ For exemple, you can:
 
 ### C.1. Android application
 
-Prior to trace Android app, you should be aware 
+Prior to trace Android app, you should choose when the tracing/hooking will start :
+- At startup of the main process, before Java part, during initializing of the default class loader
+- When execution enters into Java part : Application or main activity 
+- From a Java Hook
+- From a native hook
+- On native library loading (Interruptor hooks the linker)
+  
 
 ### C.2. Linux
 
-**WiP**
+*WiP*
 
 ### C.3. MacOS
 
-**WiP**
+*WiP*
 
