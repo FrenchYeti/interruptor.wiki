@@ -1,9 +1,11 @@
 Welcome to the interruptor wiki!
 
+## What is Interruptor ?
+
 "Interruptor" is a human-friendly interrupts hook library based on Frida's Stalker. This tool can perform some basic tasks such as system call tracing, but it is designed to do lot of more with system calls such as context tampering or to generate coverage.
 
 
-# Supported Architectures
+## Supported Architectures
 
 | Architecture | OS | Syscall names | Args parsing | Struct/ptr args parsing | Error Code | Signals | Descriptors lookup |
 |---|---|---|---|---|---|---|---|
