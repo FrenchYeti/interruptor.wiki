@@ -14,3 +14,13 @@ Welcome to the interruptor wiki!
 | armv7 |  Linux/Android | :heavy_check_mark:  | :heavy_check_mark:  | 0%  |  0% | 0%  | 0%  |
 | x64 |  Linux/Android |  :heavy_check_mark: | :heavy_check_mark:  | 0% | 0%  | 0%  | 0%  |
 | x64 |  MacOS | WiP  |  - | -  |  - |  - |  - |
+
+
+## Get Started
+
+*Important : * Interruptor behavior highly depends on the moment where the tracing starts : 
+- If you start to trace lot of system calls early, then it can slow down a lot the application bootstrap and cause a crash or a fatal timeout.
+- If you start to late, some calls can be missing or not traced if they are trigged from another thread
+- If you start from a terminal thread (a leaf) or a child process, then "follow thread" option will not be able to follow threads spawned by parent thread or processes spawned by the parent.
+
+
