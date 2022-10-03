@@ -1,6 +1,6 @@
-This page provides information about how to use API to access and tamper system call arguments and returned value without using numeric value.
+This page provides help about Interruptor API to access and tamper system call arguments and returned value without using numeric value.
 
-Maybe, one of the most interesting feature is you can **tamper system calls with zero-knowledge**. Interruptor is aware of most of constant values/flags used by system calls, and provides a rich API to access it, that means you can replace an error code jsu by doing : `this.x0=Interruptor.KAPI.ERR.ENOENT`  
+Maybe, one of the most interesting feature is you can **tamper system calls with zero-knowledge**. Interruptor is aware of most of constant values/flags used by system calls, and provides a rich API to access it. That means you can replace an error code just by doing : `ctx.x0=Interruptor.KAPI.ERR.ENOENT`  
 
 
 # Using Kernel constant
