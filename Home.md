@@ -38,11 +38,65 @@ For exemple, you can:
 ### C.1. Android application
 
 Prior to trace Android app, you should choose when the tracing/hooking will start :
-- At startup of the main process, before Java part, during initializing of the default class loader
-- When execution enters into Java part : Application or main activity 
-- From a Java Hook
-- From a native hook
-- On native library loading (Interruptor hooks the linker)
+
+1. At startup of the main process, before Java part, during initializing of the default class loader. Use such block on top of your script.
+
+```
+Java.performNow(()=>{
+    Interruptor.newAgentTracer({
+        followThread: true,
+        exclude : {
+            syscall: [/clock_gettime/]
+        }
+    }).start();
+});
+```
+
+2. When execution enters into Java part : Application or main activity 
+
+```
+Java.perform(()=>{
+    Interruptor.newAgentTracer({
+        followThread: true,
+        exclude : {
+            syscall: [/clock_gettime/]
+        }
+    }).start();
+});
+```
+
+3. From a Java Hook
+
+```
+let flagTraced = false;
+MyMethod.implementation = function(a,b,c){
+    
+    if(!flagTraced){
+        flagTraced = true;
+
+        Interruptor.newAgentTracer({
+            followThread: true,
+            exclude : {
+                syscall: [/clock_gettime/]
+            }
+        }).start();
+    }
+};
+```
+
+4. From a native hook
+
+
+5. On native library loading (Interruptor hooks the linker). This feature is fully supported by Interruptor, so you just need to replace `start()` by `startOnLoad(<MY_LIB_REGEXP>)` where MY_LIB_REGEXP is a regulare expression of the name of your library
+```
+        Interruptor.newAgentTracer({
+            followThread: true,
+            exclude : {
+                syscall: [/clock_gettime/]
+            }
+        }).startOnLoad(/libssl\.so/);
+```
+
   
 
 ### C.2. Linux
